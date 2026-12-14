@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a24">
+  <meta name="description" content="Découvrez le musée virtuel du football marocain : ses légendes, ses équipes et ses plus grands titres.">
+  <title>Le musée du football marocain — Maroc, terre de rencontres</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night: #111a24;
+      --red: #c93332;
+      --green: #176444;
+      --gold: #d7b16e;
+      --paper: #f2efe7;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", "Segoe UI", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body { margin: 0; color: var(--paper); background: var(--night); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .wrap { width: min(1190px, calc(100% - 64px)); margin-inline: auto; }
+    .topline { padding: 8px 16px; color: #e8d6b7; background: #0c1219; text-align: center; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; }
+    .topline span { padding-inline: 8px; color: var(--red); }
+    .header { position: relative; z-index: 3; background: #111a24; border-bottom: 1px solid rgb(255 255 255 / 12%); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; }
+    .brand-mark { width: 35px; height: 35px; display: grid; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: #e75248; font-size: 18px; }
+    .brand-name { font: 500 16px/1.2 var(--serif); }
+    .brand-name small { display: block; margin-top: 4px; color: #a7afb3; font: 600 8px var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+    .back-link { color: #d8c29a; font-size: 11px; }
+    .back-link:hover { color: white; }
+    .hero {
+      position: relative; min-height: 590px; display: grid; align-items: center; overflow: hidden; isolation: isolate;
+      background: radial-gradient(ellipse at 68% 30%, rgb(78 92 103 / 32%), transparent 42%), linear-gradient(110deg, #151e28, #202b34 56%, #111923);
+    }
+    .hero::before { position: absolute; z-index: -1; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 15.5%, rgb(3 8 13 / 32%) 15.5% 16%, transparent 16% 32%); content: ""; opacity: .7; }
+    .hero::after { position: absolute; z-index: -1; right: -100px; bottom: -240px; width: 600px; height: 430px; background: linear-gradient(160deg, #e44743 0 49%, #cf3434 50%); box-shadow: 0 -12px 0 rgb(255 255 255 / 10%); content: ""; transform: rotate(-7deg); }
+    .hero-content { position: relative; z-index: 1; padding-block: 84px 118px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px; color: #e5c181; font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    .eyebrow::before { width: 25px; height: 1px; background: currentColor; content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 { max-width: 650px; margin-bottom: 16px; font: 400 clamp(50px, 7vw, 82px)/1.02 var(--serif); letter-spacing: -.045em; }
+    .hero h1 em { color: #e8c882; font-weight: 400; }
+    .hero-copy { max-width: 460px; margin-bottom: 25px; color: rgb(255 255 255 / 75%); font-size: 13px; line-height: 1.8; }
+    .hero-cta { min-height: 44px; display: inline-flex; align-items: center; gap: 13px; padding: 0 17px; border: 1px solid var(--gold); color: #f5e3bd; font-size: 10px; font-weight: 700; transition: background .2s ease, color .2s ease; }
+    .hero-cta:hover { color: var(--night); background: var(--gold); }
+    .hero-cta span { color: #e75248; font-size: 17px; }
+    .hero-note { position: absolute; right: 7%; bottom: 45px; z-index: 1; text-align: right; }
+    .hero-note strong { display: block; color: white; font: 400 20px var(--serif); }
+    .hero-note span { color: rgb(255 255 255 / 69%); font-size: 8px; letter-spacing: .17em; }
+    .hall { position: relative; padding: 80px 0 92px; background: var(--paper); color: var(--night); }
+    .hall::before { position: absolute; top: 0; left: 0; width: 100%; height: 7px; background: linear-gradient(90deg, var(--red) 0 50%, var(--green) 50%); content: ""; }
+    .hall-heading { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 27px; }
+    .section-label { margin-bottom: 11px; color: #9f2429; font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .hall-heading h2 { margin: 0; color: #18251f; font: 400 clamp(35px, 4.5vw, 53px)/1.1 var(--serif); letter-spacing: -.04em; }
+    .hall-heading h2 em { color: var(--green); font-weight: 400; }
+    .hall-intro { max-width: 330px; margin: 0 0 3px; color: #68716f; font-size: 11px; line-height: 1.8; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; }
+    .filter { min-height: 37px; padding: 0 14px; border: 1px solid #c9c8bf; background: transparent; color: #58615e; cursor: pointer; font-size: 10px; font-weight: 600; transition: background .18s ease, border-color .18s ease, color .18s ease; }
+    .filter:hover, .filter[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: white; }
+    .collection-head { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; margin-bottom: 13px; padding-bottom: 12px; border-bottom: 1px solid #d8d5cc; }
+    .collection-head h3 { margin: 0; color: #20352a; font: 400 22px var(--serif); }
+    .collection-head p { margin: 0; color: #777e79; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+    .exhibit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .exhibit { position: relative; min-height: 344px; overflow: hidden; padding: 17px 18px 19px; background: #1b252e; color: white; isolation: isolate; animation: reveal .32s ease both; }
+    .exhibit::before { position: absolute; z-index: -1; inset: 0 0 auto; height: 210px; background: linear-gradient(180deg, #35414a, #242e37 78%, #1b252e); content: ""; }
+    .exhibit::after { position: absolute; z-index: -1; top: 0; right: 13px; bottom: 0; width: 1px; background: rgb(255 255 255 / 7%); content: ""; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+    .exhibit-top { display: flex; align-items: center; justify-content: space-between; color: #c5b28d; font-size: 8px; letter-spacing: .14em; }
+    .artifact { position: relative; height: 167px; display: grid; place-items: center; }
+    .jersey { position: relative; width: 91px; height: 119px; display: grid; place-items: center; clip-path: polygon(24% 0, 39% 7%, 61% 7%, 76% 0, 100% 20%, 84% 39%, 75% 31%, 75% 100%, 25% 100%, 25% 31%, 16% 39%, 0 20%); background: linear-gradient(180deg, #e8473d 0 72%, #17814d 72% 79%, #c93232 79%); filter: drop-shadow(0 13px 10px rgb(0 0 0 / 35%)); }
+    .jersey::before { position: absolute; top: 8px; left: 35px; width: 21px; height: 10px; border: 1px solid rgb(255 255 255 / 62%); border-top: 0; border-radius: 0 0 12px 12px; content: ""; }
+    .jersey-number { margin-top: 10px; color: #fff; font: 500 34px/.9 var(--serif); }
+    .jersey-star { position: absolute; top: 32px; right: 24px; color: #f2d18a; font-size: 12px; }
+    .trophy { position: relative; width: 67px; height: 82px; margin-top: 13px; border: 4px solid #dbb96f; border-top: 0; border-radius: 0 0 23px 23px; background: linear-gradient(90deg, #a97a37, #f1d78f 48%, #b8873e); box-shadow: 0 10px 24px rgb(0 0 0 / 25%); }
+    .trophy::before, .trophy::after { position: absolute; top: 4px; width: 22px; height: 31px; border: 4px solid #dfbf77; content: ""; }
+    .trophy::before { left: -20px; border-right: 0; border-radius: 15px 0 0 18px; }
+    .trophy::after { right: -20px; border-left: 0; border-radius: 0 15px 18px 0; }
+    .trophy-base { position: absolute; bottom: -20px; left: 19px; width: 22px; height: 16px; border-bottom: 5px solid #dabb79; border-top: 4px solid #dabb79; }
+    .ball { width: 76px; height: 76px; display: grid; place-items: center; border: 1px solid rgb(255 255 255 / 75%); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 10%, #e8e4d7 11% 60%, #9da2a1 100%); box-shadow: 0 12px 21px rgb(0 0 0 / 32%); color: #23332d; font-size: 27px; }
+    .artifact-caption { position: absolute; right: 0; bottom: 6px; left: 0; color: rgb(255 255 255 / 44%); font-size: 7px; letter-spacing: .18em; text-align: center; text-transform: uppercase; }
+    .exhibit-type { margin: 0 0 6px; color: #e0bd7d; font-size: 8px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .exhibit h4 { margin: 0 0 7px; font: 400 22px/1.2 var(--serif); }
+    .exhibit-description { min-height: 47px; margin: 0; color: rgb(255 255 255 / 71%); font-size: 10px; line-height: 1.7; }
+    .exhibit-fact { display: flex; align-items: center; gap: 8px; margin-top: 14px; padding-top: 10px; border-top: 1px solid rgb(255 255 255 / 15%); color: #c6d5ca; font-size: 8px; letter-spacing: .04em; }
+    .exhibit-fact::before { width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: #39a36f; content: ""; }
+    .timeline-strip { padding: 28px 0; background: #121b24; }
+    .timeline-inner { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .timeline-label { color: #e3c88e; font-size: 8px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .timeline-item { display: flex; align-items: baseline; gap: 9px; color: rgb(255 255 255 / 78%); font-size: 9px; }
+    .timeline-item strong { color: white; font: 400 18px var(--serif); }
+    .timeline-dot { color: var(--red); }
+    .footer { padding: 22px 0; background: #0c1219; color: #9ba3a6; font-size: 9px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 18px; }
+    .footer p { margin: 0; }
+    .footer a { color: #e1c282; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 40px, 580px); }
+      .hero { min-height: 550px; }
+      .hero-content { padding-block: 68px 120px; }
+      .hero::after { right: -170px; bottom: -230px; }
+      .hero-note { right: 22px; bottom: 28px; }
+      .hall-heading { align-items: flex-start; flex-direction: column; gap: 11px; }
+      .hall-intro { max-width: 500px; }
+      .exhibit-grid { grid-template-columns: repeat(2, 1fr); }
+      .timeline-inner { align-items: flex-start; flex-direction: column; gap: 13px; }
+    }
+    @media (max-width: 500px) {
+      .topline { font-size: 7px; letter-spacing: .14em; }
+      .nav { min-height: 66px; }
+      .brand-name { font-size: 14px; }
+      .back-link { font-size: 9px; }
+      .hero { min-height: 525px; }
+      .hero h1 { max-width: 390px; font-size: clamp(47px, 13vw, 65px); }
+      .hero-copy { max-width: 340px; font-size: 11px; }
+      .hero::after { width: 420px; height: 350px; }
+      .hall { padding: 64px 0; }
+      .hall-heading h2 { font-size: 39px; }
+      .filter { min-height: 35px; padding-inline: 11px; font-size: 9px; }
+      .collection-head { align-items: flex-start; flex-direction: column; gap: 5px; }
+      .exhibit-grid { grid-template-columns: 1fr; gap: 11px; }
+      .exhibit { min-height: 326px; }
+      .artifact { height: 155px; }
+      .exhibit-description { min-height: 0; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline">Une mémoire en mouvement <span>✦</span> Depuis 1956</div>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Retour au site Maroc, terre de rencontres">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span class="brand-name">Le musée des Lions<small>Football marocain · collection vivante</small></span>
+      </a>
+      <a class="back-link" href="index.html">← Retour au Maroc</a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-content">
+        <p class="eyebrow">Le musée du football marocain</p>
+        <h1 id="hero-title">Une histoire cousue<br>de <em>rouge et de vert.</em></h1>
+        <p class="hero-copy">Des premières grandes épopées aux exploits qui ont fait vibrer le monde, entrez dans les vestiaires et découvrez les visages, les équipes et les trophées d’un football qui rassemble tout un pays.</p>
+        <a class="hero-cta" href="#collections">Entrer dans les collections <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-note"><strong>Le Maroc joue collectif.</strong><span>CASABLANCA · RABAT · PARTOUT</span></div>
+    </section>
+    <section class="hall" id="collections" aria-labelledby="collections-title">
+      <div class="wrap">
+        <div class="hall-heading">
+          <div><p class="section-label">Les vestiaires de la mémoire</p><h2 id="collections-title">Choisissez une <em>collection.</em></h2></div>
+          <p class="hall-intro">Chaque maillot, chaque rencontre et chaque victoire raconte une part de l’histoire du football marocain. Sélectionnez une vitrine pour l’explorer.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Choisir une collection">
+          <button class="filter" type="button" data-collection="all" aria-pressed="true">Tout voir</button>
+          <button class="filter" type="button" data-collection="celebres" aria-pressed="false">Célèbres</button>
+          <button class="filter" type="button" data-collection="trophees" aria-pressed="false">Trophées</button>
+          <button class="filter" type="button" data-collection="equipe" aria-pressed="false">Équipe</button>
+          <button class="filter" type="button" data-collection="champions" aria-pressed="false">Champions</button>
+        </div>
+        <div class="collection-head">
+          <h3 id="collection-title">Les pièces maîtresses</h3>
+          <p id="collection-count">01 — 04 · Collection permanente</p>
+        </div>
+        <div class="exhibit-grid" id="exhibit-grid" aria-live="polite" aria-busy="false"></div>
+      </div>
+    </section>
+    <section class="timeline-strip" aria-label="Repères historiques">
+      <div class="wrap timeline-inner">
+        <span class="timeline-label">Quelques repères</span>
+        <span class="timeline-item"><strong>1976</strong><span>CAN</span></span>
+        <span class="timeline-dot" aria-hidden="true">✦</span>
+        <span class="timeline-item"><strong>1986</strong><span>Huitièmes du Mondial</span></span>
+        <span class="timeline-dot" aria-hidden="true">✦</span>
+        <span class="timeline-item"><strong>2022</strong><span>Demi-finale historique</span></span>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>Un hommage aux joueuses, joueurs, supporters et supportrices du Maroc.</p>
+      <p><a href="index.html">Maroc, terre de rencontres</a> · Collection numérique</p>
+    </div>
+  </footer>
+  <script>
+    const collections = {
+      all: {
+        title: "Les pièces maîtresses",
+        items: [
+          { type: "jersey", tag: "La légende", title: "Mustapha Hadji", description: "Le meneur de jeu marocain est sacré meilleur joueur africain de l’année en 1998.", fact: "Ballon d’Or africain · 1998", number: "7", label: "Pièce 01" },
+          { type: "trophy", tag: "Le premier sacre", title: "CAN · 1976", description: "Au terme d’une phase finale disputée en Éthiopie, le Maroc remporte sa première Coupe d’Afrique des nations.", fact: "Une étoile fondatrice", number: "", label: "Pièce 02" },
+          { type: "jersey", tag: "L’épopée mondiale", title: "Les Lions de 1986", description: "Au Mexique, le Maroc devient la première sélection africaine à atteindre les huitièmes de finale d’une Coupe du monde.", fact: "Premier de son groupe", number: "86", label: "Pièce 03" },
+          { type: "ball", tag: "L’exploit du siècle", title: "Qatar · 2022", description: "Les Lions de l’Atlas atteignent les demi-finales et signent le meilleur parcours africain en Coupe du monde.", fact: "4ᵉ place mondiale", number: "", label: "Pièce 04" }
+        ]
+      },
+      celebres: {
+        title: "Visages de légende",
+        items: [
+          { type: "jersey", tag: "Ballon d’Or africain", title: "Mustapha Hadji", description: "Technique, créativité et vision : il mène les Lions de l’Atlas lors de la Coupe du monde 1998.", fact: "Meilleur joueur africain · 1998", number: "7", label: "Portrait 01" },
+          { type: "jersey", tag: "Le capitaine", title: "Noureddine Naybet", description: "Défenseur central et capitaine, il incarne la solidité de la sélection pendant plus d’une décennie.", fact: "115 sélections avec le Maroc", number: "5", label: "Portrait 02" },
+          { type: "jersey", tag: "L’artiste", title: "Ahmed Faras", description: "Attaquant emblématique, il remporte le Ballon d’Or africain en 1975.", fact: "Ballon d’Or africain · 1975", number: "9", label: "Portrait 03" }
+        ]
+      },
+      trophees: {
+        title: "Les trophées & les étoiles",
+        items: [
+          { type: "trophy", tag: "Afrique · Éthiopie", title: "Coupe d’Afrique · 1976", description: "Une campagne historique offre au Maroc son premier et, à ce jour, unique titre continental senior.", fact: "Champions d’Afrique", number: "", label: "Trophée 01" },
+          { type: "trophy", tag: "À domicile · 2018", title: "CHAN · 2018", description: "Devant son public, le Maroc remporte le Championnat d’Afrique des nations face au Nigeria en finale.", fact: "Finale gagnée 4–0", number: "", label: "Trophée 02" },
+          { type: "trophy", tag: "Une deuxième étoile", title: "CHAN · 2020", description: "Les Lions de l’Atlas conservent leur couronne au Cameroun et deviennent doubles champions en titre.", fact: "Deux sacres consécutifs", number: "", label: "Trophée 03" }
+        ]
+      },
+      equipe: {
+        title: "Une équipe, plusieurs générations",
+        items: [
+          { type: "jersey", tag: "Les Lions de l’Atlas", title: "La sélection nationale", description: "Depuis son premier match officiel en 1957, l’équipe nationale rassemble le pays sous le maillot rouge et vert.", fact: "Fédération fondée en 1956", number: "MA", label: "Équipe 01" },
+          { type: "jersey", tag: "Le onze de 1986", title: "Une première africaine", description: "Avec Badou Zaki, Aziz Bouderbala et leurs coéquipiers, le Maroc franchit un cap historique au Mondial.", fact: "Huitièmes de finale", number: "86", label: "Équipe 02" },
+          { type: "jersey", tag: "Les Lionnes de l’Atlas", title: "Le football au féminin", description: "Finalistes de la CAN féminine 2022 à domicile, les Marocaines ouvrent une nouvelle page de l’histoire nationale.", fact: "Première finale continentale", number: "W", label: "Équipe 03" }
+        ]
+      },
+      champions: {
+        title: "Les exploits qui font date",
+        items: [
+          { type: "ball", tag: "Mexique · 1986", title: "Premiers de leur groupe", description: "Le Maroc devance l’Angleterre, la Pologne et le Portugal, puis devient la première équipe africaine en huitièmes.", fact: "Invaincus au premier tour", number: "", label: "Exploit 01" },
+          { type: "ball", tag: "Qatar · 2022", title: "Dans le dernier carré", description: "Une défense remarquable et une ferveur immense portent le Maroc jusqu’aux demi-finales du Mondial.", fact: "Première nation africaine demi-finaliste", number: "", label: "Exploit 02" },
+          { type: "trophy", tag: "Rabat · 2023", title: "Les Lionceaux U23", description: "Le Maroc remporte sa première Coupe d’Afrique des nations U23 en battant l’Égypte en finale.", fact: "Champions d’Afrique U23", number: "", label: "Exploit 03" }
+        ]
+      }
+    };
+
+    const filters = document.querySelectorAll(".filter");
+    const exhibitGrid = document.querySelector("#exhibit-grid");
+    const collectionTitle = document.querySelector("#collection-title");
+    const collectionCount = document.querySelector("#collection-count");
+
+    function createExhibit(item, index) {
+      const article = document.createElement("article");
+      article.className = "exhibit";
+      article.style.animationDelay = (index * 45) + "ms";
+      const top = document.createElement("div");
+      top.className = "exhibit-top";
+      const label = document.createElement("span");
+      label.textContent = item.label;
+      const star = document.createElement("span");
+      star.setAttribute("aria-hidden", "true");
+      star.textContent = "✳";
+      top.append(label, star);
+
+      const artifact = document.createElement("div");
+      artifact.className = "artifact";
+      artifact.setAttribute("aria-hidden", "true");
+      if (item.type === "jersey") {
+        const jersey = document.createElement("div");
+        jersey.className = "jersey";
+        const number = document.createElement("span");
+        number.className = "jersey-number";
+        number.textContent = item.number;
+        const jerseyStar = document.createElement("span");
+        jerseyStar.className = "jersey-star";
+        jerseyStar.textContent = "✦";
+        jersey.append(number, jerseyStar);
+        artifact.append(jersey);
+      } else if (item.type === "trophy") {
+        const trophy = document.createElement("div");
+        trophy.className = "trophy";
+        const base = document.createElement("span");
+        base.className = "trophy-base";
+        trophy.append(base);
+        artifact.append(trophy);
+      } else {
+        const ball = document.createElement("div");
+        ball.className = "ball";
+        ball.textContent = "⬟";
+        artifact.append(ball);
+      }
+      const caption = document.createElement("span");
+      caption.className = "artifact-caption";
+      caption.textContent = "Vestiaire des Lions · Rabat";
+      artifact.append(caption);
+
+      const tag = document.createElement("p");
+      tag.className = "exhibit-type";
+      tag.textContent = item.tag;
+      const title = document.createElement("h4");
+      title.textContent = item.title;
+      const description = document.createElement("p");
+      description.className = "exhibit-description";
+      description.textContent = item.description;
+      const fact = document.createElement("div");
+      fact.className = "exhibit-fact";
+      fact.textContent = item.fact;
+      article.append(top, artifact, tag, title, description, fact);
+      return article;
+    }
+
+    function showCollection(key, selectedButton) {
+      const collection = collections[key];
+      if (!collection) return;
+      filters.forEach((button) => button.setAttribute("aria-pressed", String(button === selectedButton)));
+      exhibitGrid.setAttribute("aria-busy", "true");
+      collectionTitle.textContent = collection.title;
+      collectionCount.textContent = "01 — " + String(collection.items.length).padStart(2, "0") + " · Collection permanente";
+      exhibitGrid.replaceChildren(...collection.items.map(createExhibit));
+      exhibitGrid.setAttribute("aria-busy", "false");
+    }
+
+    filters.forEach((button) => {
+      button.addEventListener("click", () => showCollection(button.dataset.collection, button));
+    });
+    showCollection("all", filters[0]);
+  </script>
+</body>
+</html>
